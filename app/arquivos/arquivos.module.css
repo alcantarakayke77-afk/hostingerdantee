@@ -1,0 +1,95 @@
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem 4rem;
+}
+.head { margin-bottom: 2rem; }
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.03em;
+  margin-top: 0.4rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 90px;
+}
+.tree {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  min-height: 220px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.treeHint { color: var(--mute); font-family: var(--font-mono); font-size: 0.78rem; padding: 0.5rem 0; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.48rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  transition: background 0.15s, color 0.15s;
+}
+.item:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.selected { background: rgba(255, 106, 26, 0.16); color: var(--orange-bright); }
+.icon { font-size: 0.9rem; }
+
+.editorPane { min-width: 0; }
+.editorBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.95rem;
+}
+.editingName { font-size: 0.8rem; color: var(--text-dim); word-break: break-all; }
+.editor {
+  width: 100%;
+  background: #0a0a12;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #e6e3df;
+  min-height: 440px;
+  resize: vertical;
+  outline: none;
+  tab-size: 2;
+  transition: border-color 0.2s;
+}
+.editor:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--glow-soft); }
+.editor:disabled { opacity: 0.6; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+}

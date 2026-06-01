@@ -1,0 +1,23 @@
+.zone {
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 2.4rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s, background 0.2s;
+}
+.zone:hover,
+.drag {
+  border-color: var(--orange);
+  background: rgba(255, 106, 26, 0.06);
+}
+.zoneIcon { font-size: 2.6rem; margin-bottom: 0.75rem; }
+.zoneText { color: var(--mute); font-size: 0.88rem; }
+.zoneFile {
+  margin-top: 0.6rem;
+  color: var(--orange-bright);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}

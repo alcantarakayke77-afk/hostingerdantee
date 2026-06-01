@@ -1,0 +1,146 @@
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem 4rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  letter-spacing: -0.03em;
+  margin-top: 0.4rem;
+}
+.headBtns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+/* system stats */
+.sysGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+}
+.sysCard {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  backdrop-filter: blur(14px);
+}
+.sysLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  margin-bottom: 0.6rem;
+}
+.sysVal { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.01em; }
+
+/* app grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.25rem;
+}
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  backdrop-filter: blur(14px);
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow), 0 0 50px -26px var(--glow); }
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.appName { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; }
+.cardMeta { display: flex; align-items: center; gap: 0.5rem; }
+.lang {
+  background: rgba(255, 106, 26, 0.12);
+  color: var(--orange-bright);
+  border: 1px solid rgba(255, 106, 26, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-pill);
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.statRow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.1rem; }
+.miniStat {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+}
+.miniVal { font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; }
+.miniLabel { font-size: 0.66rem; color: var(--mute); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.meter { margin-bottom: 0.7rem; }
+.meterLabel { font-size: 0.7rem; color: var(--mute); margin-bottom: 0.35rem; }
+
+.actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1.1rem; }
+.act {
+  padding: 0.44rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s var(--ease), background 0.18s, border-color 0.18s;
+}
+.act:hover { transform: translateY(-1px); }
+.actGreen { background: rgba(74, 222, 128, 0.13); color: var(--ok); border-color: rgba(74, 222, 128, 0.3); }
+.actRed { background: rgba(251, 90, 75, 0.13); color: var(--danger); border-color: rgba(251, 90, 75, 0.3); }
+.actOrange { background: rgba(255, 106, 26, 0.13); color: var(--orange-bright); border-color: rgba(255, 106, 26, 0.3); }
+.actGhost { background: rgba(255, 255, 255, 0.05); color: var(--text-dim); border-color: var(--line); }
+.actGhost:hover { color: var(--text); border-color: var(--orange); }
+
+.id {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--mute-2);
+}
+
+.empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--mute);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+}
+.emptyIcon { font-size: 3rem; margin-bottom: 1rem; }
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+}

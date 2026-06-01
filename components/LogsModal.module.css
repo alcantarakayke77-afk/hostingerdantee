@@ -1,0 +1,39 @@
+.box {
+  background: #07070d;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #8ef0a8;
+  min-height: 300px;
+  max-height: 480px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.err { color: #ff8366; }
+
+.analysis {
+  margin-top: 1rem;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.analysisHead {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--warn);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.7rem 1rem;
+}
+.analysisBody {
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--text-dim);
+}

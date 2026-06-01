@@ -1,0 +1,189 @@
+/* shared widget shell */
+.feed,
+.chat,
+.metrics,
+.code,
+.pipe {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ---------------- DEPLOY FEED (infinite scroll) ---------------- */
+.feed { display: flex; flex-direction: column; }
+.feedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+.feedTitle { font-size: 0.8rem; font-weight: 700; color: var(--text-dim); }
+.feedCount { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ok); letter-spacing: 0.04em; }
+.feedViewport { height: 196px; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent); }
+.feedTrack { display: flex; flex-direction: column; animation: feedScroll 14s linear infinite; }
+.feed:hover .feedTrack { animation-play-state: paused; }
+@keyframes feedScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.feedRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.95rem;
+  border-bottom: 1px solid var(--hair);
+}
+.feedDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot_on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.dot_warn { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+.feedInfo { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.feedName { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text); }
+.feedStatus { font-size: 0.72rem; color: var(--mute); }
+.feedLang {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--orange-bright);
+  background: rgba(255, 106, 26, 0.12);
+  border: 1px solid rgba(255, 106, 26, 0.22);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* ---------------- AI CHAT (typing) ---------------- */
+.chat { padding: 1.1rem; }
+.chatLabel { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.85rem; }
+.chatInput {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.85rem;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.chatText { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.95rem;
+  background: var(--orange);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.chatChips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chatChip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.7rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+.chatChip:hover { border-color: var(--orange); color: var(--orange-bright); }
+
+/* ---------------- LIVE METRICS ---------------- */
+.metrics { padding: 1.1rem; }
+.metricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mute);
+  margin-bottom: 0.35rem;
+}
+.metricVal { font-family: var(--font-mono); color: var(--text); font-weight: 700; }
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 54px;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--hair);
+}
+.sparkBar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--orange-bright), var(--orange-deep));
+  border-radius: 2px;
+  min-height: 4px;
+  transition: height 0.85s var(--ease);
+  opacity: 0.85;
+}
+
+/* ---------------- CODE STREAM ---------------- */
+.code { font-family: var(--font-mono); }
+.codeBar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+}
+.codeDot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.codeDot:nth-child(3) { background: var(--orange); }
+.codeName { margin-left: 0.5rem; font-size: 0.72rem; color: var(--mute); }
+.codeBody { padding: 0.85rem 0.6rem; font-size: 0.76rem; line-height: 1.7; min-height: 188px; color: #cfcad4; }
+.codeLine { display: flex; gap: 0.7rem; white-space: pre; }
+.codeNum { color: var(--mute-2); width: 16px; text-align: right; flex-shrink: 0; user-select: none; }
+.codeCaret {
+  display: inline-block;
+  width: 7px;
+  height: 0.9rem;
+  background: var(--orange);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+.tokKey { color: #ff8c42; font-style: normal; }
+.tokStr { color: #6ee7a8; font-style: normal; }
+
+/* ---------------- PIPELINE ---------------- */
+.pipe { padding: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.pipeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.3s, opacity 0.3s;
+}
+.pipe_idle { opacity: 0.4; }
+.pipe_active { background: rgba(255, 106, 26, 0.1); opacity: 1; }
+.pipe_done { opacity: 1; }
+.pipeIcon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  border: 1px solid var(--line-strong);
+  color: var(--mute);
+}
+.pipe_done .pipeIcon { background: var(--ok); color: #06120a; border-color: var(--ok); }
+.pipe_active .pipeIcon { border-color: var(--orange); color: var(--orange); }
+.pipeSpin {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 106, 26, 0.3);
+  border-top-color: var(--orange);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.pipeLabel { font-size: 0.84rem; font-weight: 600; color: var(--text); flex: 1; }
+.pipeOk { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: var(--ok); }
+
+@media (prefers-reduced-motion: reduce) {
+  .feedTrack, .caret, .codeCaret, .pipeSpin { animation: none; }
+}
